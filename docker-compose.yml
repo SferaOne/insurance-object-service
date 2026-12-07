@@ -1,0 +1,8 @@
+services:
+  insurance-object-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: insurance_object
+      POSTGRES_USER: insurance_object
+      POSTGRES_PASSWORD: insurance_object
+    ports: ["5435:5432"]

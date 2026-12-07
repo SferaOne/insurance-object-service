@@ -1,0 +1,3 @@
+package com.example.insuranceobject;
+import com.example.insuranceobject.ApiModels.*; import org.springframework.web.bind.annotation.*; import java.util.UUID;
+@RestController @RequestMapping("/api/objects") class ObjectController { private final ObjectService s; ObjectController(ObjectService s){this.s=s;} @PostMapping ObjectResponse create(@RequestBody CreateObjectRequest r){return s.create(r);} @GetMapping("/{id}") ObjectResponse get(@PathVariable UUID id){return s.get(id);} @PatchMapping("/{id}") ObjectResponse update(@PathVariable UUID id,@RequestBody UpdateObjectRequest r){return s.update(id,r);} }
